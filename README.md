@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🏴‍☠️ Chest Quest: Production Ready PixiJS Game
 
-## Getting Started
+High-performance, web-based interactive chest game built with **PixiJS v8** and **Next.js**. Engineered for reliability, smooth state management, and optimized resource handling.
 
-First, run the development server:
+## 🚀 Quick Start
 
-```bash
+### Prerequisites
+- **Node.js**: 18.0.0 or higher
+- **npm**: 9.0.0 or higher
+
+### Installation
+1. Clone the repository and navigate to the root folder.
+2. Install dependencies:
+
+```
+npm i 
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🏗 System Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The project follows a modular architecture to ensure scalability and ease of maintenance.
 
-## Learn More
+### Core Modules
+- **`GameCanvas.tsx` (Controller)**: Acts as the primary orchestrator. Manages the PixiJS application lifecycle, stage switching (Main vs. Bonus), and high-level game state.
+- **`Chest.ts` (Entity)**: A self-contained factory function that encapsulates chest behavior, visual updates, and result randomization.
+- **State Machine**: Implements a strict flow between **Disabled**, **Active**, and **Animation** states to prevent race conditions during user interaction.
 
-To learn more about Next.js, take a look at the following resources:
+## 🛠 Technical Implementation Details
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 1. Resource Optimization
+- **Single-Instance Text Rendering**: The service utilizes a single persistent `PIXI.Text` instance for bonus amounts, updating only the string buffer to minimize garbage collection (GC) pressure.
+- **Safe Lifecycle Management**: Implements a custom `setSafeTimeout` wrapper and `timeoutRefs` registry. This ensures that all asynchronous tasks are cleared upon component unmount, preventing memory leaks.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 2. Game Flow & Logic
+- **Interlock System**: When a chest is selected, all other interactive elements are immediately locked to ensure animation integrity and prevent multi-click bugs.
+- **Randomization**: Dual-layer randomization for `Win/Loss` and `Regular/Bonus` outcomes, calculated at the moment of interaction.
+- **Automatic Session Reset**: Upon completion of 6 rounds, the system performs a soft-reset, restoring all entities to their initial state without requiring a page reload.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🛡 Performance & Reliability
+- **PixiJS v8 WebGL/WebGPU**: Leverages hardware acceleration for ultra-smooth 60FPS animations.
+- **Zero-Footprint Init**: Uses an `isSafeToInit` flag to prevent duplicate canvas mounting during React StrictMode or fast refreshes.
+- **Production Styling**: Integrated with **Tailwind CSS** for a responsive, containerized layout.
+   
